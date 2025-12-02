@@ -6,7 +6,9 @@ class MenuItem {
   final String description;
   final String makingTime;
   final String category;
+  final String rating;
   final String imageUrl;
+  final bool availability; // New field
 
   MenuItem({
     required this.title,
@@ -14,10 +16,11 @@ class MenuItem {
     required this.description,
     required this.makingTime,
     required this.category,
+    required this.rating,
     required this.imageUrl,
+     this.availability = true, // Default value
   });
 
-  // Convert Firestore data to MenuItem object
   factory MenuItem.fromFirestore(DocumentSnapshot doc) {
     Map data = doc.data() as Map;
     return MenuItem(
@@ -27,10 +30,11 @@ class MenuItem {
       makingTime: data['makingTime'],
       category: data['category'],
       imageUrl: data['image'],
+      rating: data['rating'],
+      availability: data['availability'] ?? true, // Handle missing field
     );
   }
 
-  // Convert MenuItem object to Firestore data
   Map<String, dynamic> toMap() {
     return {
       'title': title,
@@ -39,6 +43,8 @@ class MenuItem {
       'makingTime': makingTime,
       'category': category,
       'image': imageUrl,
+      'rating': rating,
+      'availability': availability, // Include in Firestore
     };
   }
 }
